@@ -4,6 +4,7 @@ from uuid import uuid4
 import json
 import datetime
 from typing import Optional
+from typing_extensions import Annotated
 
 FILENAME = "tasks.json"
 
@@ -102,9 +103,8 @@ def mark_done(id: str):
 
 
 @app.command()
-def list(filter: Optional[str] = None):
+def list(filter: Annotated[Optional[str], typer.Argument()] = None):
     tasks = get_curr_tasks()
-    print(filter)
     if filter is None:
         print(json.dumps(tasks, indent=4))
     else:
